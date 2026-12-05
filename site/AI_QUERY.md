@@ -29,3 +29,4 @@ print(detail['observations'])
 保留空值、0、False 的差别。JCR 学科分区见同一 categories 对象，不能将最佳分区归给所有学科。
 `wos_indexes` 为 SCIE/SSCI/AHCI/ESCI 四份未标年份名录的匹配数组；`languages` 为出版语言。
 四份名录的 edition 为 undated、metric_year 为 null，与 JCR 指标年份分开。空数组仅表示未匹配本地名录。
+`total_docs` 为 SJR 2025 源表 Total Docs. (2025)，即 2025 年全部文献数（含社论、勘误等非研究条目）；`total_docs_3y`、`citable_docs_3y` 为近三年全部与可引文献数。SJR 未收录时为 null，不是 0。

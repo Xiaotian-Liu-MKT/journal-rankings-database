@@ -32,6 +32,7 @@ CREATE TABLE catalogue (
  issns TEXT NOT NULL, abdc TEXT, abdc_year INTEGER, ajg TEXT, ajg_year INTEGER,
  cas_zone INTEGER, cas_top INTEGER, cas_year INTEGER, impact_factor REAL,
  jcr_quartile TEXT, jcr_year INTEGER, sjr REAL, sjr_quartile TEXT, sjr_year INTEGER,
+ total_docs INTEGER, total_docs_3y INTEGER, citable_docs_3y INTEGER,
  ft50 INTEGER NOT NULL, utd24 INTEGER NOT NULL, publisher TEXT, country TEXT,
  source_type TEXT, wos_indexes TEXT NOT NULL, languages TEXT NOT NULL,
  taxonomy_paths TEXT NOT NULL CHECK(json_valid(taxonomy_paths)),
@@ -43,5 +44,6 @@ CREATE INDEX idx_catalogue_ajg ON catalogue(ajg);
 CREATE INDEX idx_catalogue_cas ON catalogue(cas_zone);
 CREATE INDEX idx_catalogue_if ON catalogue(impact_factor);
 CREATE INDEX idx_catalogue_sjr ON catalogue(sjr);
+CREATE INDEX idx_catalogue_docs ON catalogue(total_docs);
 CREATE INDEX idx_catalogue_ft ON catalogue(ft50,utd24);
 CREATE VIEW journal_overview AS SELECT * FROM catalogue;

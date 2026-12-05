@@ -9,6 +9,7 @@
     jif: ['Clarivate', 'https://clarivate.com/academia-government/blog/closer-look-journal-impact-factor-numerator/'],
     jcr: ['Clarivate', 'https://supportcenter.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US'],
     sjr: ['SCImago', 'https://www.scimagojr.com/help.php'],
+    docs: ['SCImago', 'https://www.scimagojr.com/help.php'],
     cas: ['CAS', 'https://www.fenqubiao.com/User/Help.aspx'],
     wos: ['Clarivate', 'https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/web-of-science-core-collection/content-collection-and-indexing-process/'],
     ft50: ['Financial Times', 'https://www.ft.com/ft50-journals'],
@@ -49,6 +50,12 @@
       title = 'SJR · SCImago Journal Rank';
       description = text('A Scopus-based citation indicator that weights citations by the influence of the citing journals, using a three-year publication window.', '基于 Scopus 数据的引文指标，结合引用来源期刊的影响力加权，采用前三年的发文窗口。');
       detail = (missing ? unavailable : text(`Recorded value: ${value}. `, `原始值：${value}。`)) + text(' Q1 is the highest quarter; Q4 the lowest. The overview shows the best SJR category, separately from JCR.', ' Q1 为最高的四分之一，Q4 为末四分之一。概览显示最佳 SJR 学科分区，与 JCR 分开。');
+    } else if (type === 'docs') {
+      title = text('Articles per year · SJR 2025', '年发文量 · SJR 2025');
+      description = text('Scopus count of all documents the journal published in 2025, as supplied by SCImago. It includes editorials, errata and other non-research items, so it can exceed the number of research articles.', 'SCImago 提供的 Scopus 统计：该刊 2025 年发表的全部文献数，包含社论、勘误等非研究类条目，因此可能多于研究论文数。');
+      const [docs3, citable3] = String(edition || '').split('|');
+      const three = docs3 ? text(` Last 3 years: ${docs3} documents`, `近三年共 ${docs3} 篇`) + (citable3 ? text(`, ${citable3} citable (articles, reviews, conference papers; about ${Math.round(Number(citable3) / 3)} per year).`, `，其中可引文献 ${citable3} 篇（论文、综述、会议论文；年均约 ${Math.round(Number(citable3) / 3)} 篇）。`) : text('.', '。')) : '';
+      detail = (missing ? unavailable : text(`Recorded: ${value} documents in 2025.`, `2025 年：${value} 篇。`)) + three;
     } else if (type === 'cas') {
       title = text('CAS · Journal partition', 'CAS · 中科院分区');
       description = text('A separate journal classification from the Chinese Academy of Sciences Library. The local table supplies a zone without major/minor subject details.', '中国科学院文献情报中心的另一套期刊分类；本地源表只有分区，未提供大类或小类学科。');

@@ -22,7 +22,7 @@ def run(url):
         expect(page.locator("#detail-overview")).to_be_visible()
         expect(page.locator("#detail-classification")).not_to_be_visible()
         expect(page.locator("#detail-sources")).not_to_be_visible()
-        expect(page.locator("#detail-overview .rating-card")).to_have_count(6)
+        expect(page.locator("#detail-overview .rating-card")).to_have_count(8)
         assert not page.locator("#detail-overview .raw:visible").count()
         data = page.evaluate("""async()=> {
           const r=await (await fetch('/api/journals?q=00935301')).json();
@@ -30,7 +30,7 @@ def run(url):
         }""")
         assert page.locator(".observation").count() == len(data["observations"])
         assert page.locator(".source-group").count() == len({o["system"] for o in data["observations"]})
-        checks.append("overview prioritises six indicators; separate tabs retain all source observations")
+        checks.append("overview prioritises eight indicators; separate tabs retain all source observations")
 
         page.locator('[data-detail-tab="overview"]').focus()
         page.keyboard.press("ArrowRight")

@@ -91,7 +91,7 @@
     if (!Number.isFinite(number) || number < 0) throw new Error(msg(`${name} must be a finite number greater than or equal to 0.`, `${name} 必须是大于或等于 0 的数字。`));
     return number;
   };
-  const sortFields = ['title', 'abdc', 'ajg', 'wos_indexes', 'lists', 'impact_factor', 'jcr_quartile', 'sjr', 'cas_zone', 'subcategory'];
+  const sortFields = ['title', 'abdc', 'ajg', 'wos_indexes', 'lists', 'impact_factor', 'jcr_quartile', 'sjr', 'total_docs', 'cas_zone', 'subcategory'];
   const sortRanks = {
     abdc: { 'A*': 1, A: 2, B: 3, C: 4 },
     ajg: { '4*': 1, '4': 2, '3': 3, '2': 4, '1': 5 },
@@ -160,6 +160,8 @@
     const exact = [['abdc', 'abdc', new Set(['A*', 'A', 'B', 'C'])], ['ajg', 'ajg', new Set(['4*', '4', '3', '2', '1'])], ['cas', 'cas_zone', new Set(['1', '2', '3', '4'])], ['jcr_quartile', 'jcr_quartile', new Set(['Q1', 'Q2', 'Q3', 'Q4'])], ['sjr_quartile', 'sjr_quartile', new Set(['Q1', 'Q2', 'Q3', 'Q4'])], ['source_type', 'source_type', new Set(['journal', 'book series', 'conference and proceedings', 'trade journal'])]];
     const selections = new Map(exact.map(([parameter, , allowed]) => [parameter, multiParameter(search, parameter)]));
     const minIF = nullableNumber(search.get('min_if'), msg('Minimum JIF', '最低 JIF'));
+    const minDocs = nullableNumber(search.get('min_docs'), msg('Minimum articles per year', '最少年发文量'));
+    const maxDocs = nullableNumber(search.get('max_docs'), msg('Maximum articles per year', '最多年发文量'));
     const sort = search.get('sort') || 'title'; const order = String(search.get('order') || 'asc').toLowerCase();
     const ft50 = booleanParameter(search, 'ft50'), utd24 = booleanParameter(search, 'utd24');
     const wosIndexes = multiParameter(search, 'wos_index');
@@ -185,6 +187,10 @@
       if (utd24 !== null && record.utd24 !== utd24) return false;
       if (wosIndexes.length && !(record.wos_indexes || []).some(index => wosIndexes.includes(index))) return false;
       if ((broads.length || subcategories.length) && !(record.taxonomy_paths || []).some(path => (!broads.length || broads.includes(path.broad_id)) && (!subcategories.length || subcategories.includes(path.subcategory_id)))) return false;
+      const docs = record.total_docs === null || record.total_docs === undefined ? null : Number(record.total_docs);
+      if ((minDocs !== null || maxDocs !== null) && docs === null) return false;
+      if (minDocs !== null && docs < minDocs) return false;
+      if (maxDocs !== null && docs > maxDocs) return false;
       if (search.get('subject') && !normalize(record.subjects?.join(' ')).includes(normalize(search.get('subject')))) return false;
       return minIF === null || (record.impact_factor !== null && record.impact_factor !== undefined && Number(record.impact_factor) >= minIF);
     });

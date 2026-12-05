@@ -8,6 +8,8 @@
 
 筛选实时生效，无需点击 Apply。评级、分区、WoS 索引、出版物类型及学科大类/细分类均可多选；同一项内满足任一所选值即可，不同项之间同时满足。未选择表示不限，选择全部已知等级仍排除缺失评级。大类增加时保留已有细分类，移除时只清除失去所属大类的细分类。可按 SCIE、SSCI、AHCI 或 ESCI 查询对应本地名录中的期刊；这些名录未标注年份，与 JCR 指标年份分别保留。
 
+“年发文量”列取自 SJR 2025 源表的 Total Docs. (2025)，即 Scopus 统计的该刊 2025 年全部文献数，包含社论、勘误等非研究条目，可能多于研究论文数。悬停可看近三年全部文献与可引文献（article、review、conference paper）数及其年均；期刊详情与对比视图也列出这几项。筛选区可按年发文量设最少/最多。SJR 未收录的期刊显示为空，不是 0。
+
 每行刊名左侧的 + 按钮（或期刊详情右上角的“+ 对比”）把期刊加入右下角的对比栏，最多 10 本。对比栏提供：**对比视图**（所选期刊并列，按 ABDC、AJG、FT50/UTD24、JIF、JCR、SJR、中科院、WoS、细分类、出版商、国家逐行对照，加粗为该行最优值）；**只看已选**（结果表只显示清单内期刊，其他筛选、排序与 CSV 导出照常生效）；**复制链接**（生成 `?compare=<journal_id,...>` 链接，在其他设备或浏览器打开即载入同一清单）。清单只保存在当前浏览器的 localStorage，刷新后保留，不上传服务器，也不在设备间同步。数据重建后 journal_id 变化的条目按唯一 ISSN 自动找回，找不到的在对比视图中提示。
 
 在具体评级、指标或索引标记上停留约半秒，可查看中英文解释、当前值的含义与官方说明链接。键盘聚焦也可查看，手机可点按打开；浮窗支持关闭和 Esc。
@@ -66,7 +68,7 @@ SQLite 位于 `data/journals.sqlite`。不启动网页也能直接用 Python `sq
 | 体系 | 使用的本地文件（位于 `sources/`） | 概览版本 |
 |---|---|---|
 | JCR / JIF | 2025 Journal Impact Factor.txt；JCR 2026 最新数据（2025 年指标）.txt | 源表头标注 2025，未独立核验 |
-| SCImago / SJR | scimagojr 2025.csv | 2025 |
+| SCImago / SJR | scimagojr 2025.csv | 2025；同表提供年发文量（Total Docs. (2025)）及近三年全部/可引文献数 |
 | ABS / AJG | ABS  AJG 2024 完整数据.txt | 2024 |
 | ABDC | ABDC-JQL-2025-v3-210926.xlsx | 2025；另保存 2010、2013、2016、2019、2022 历史版 |
 | 中科院 | 中科院分区2025完整版.xlsx | 2025 |
@@ -109,7 +111,7 @@ GET /api/meta
 GET /api/export.csv?ft50=1
 ```
 
-筛选参数与 CLI 同名（连字符换成下划线）。`id` 按 journal_id 精确限定结果（可重复，最多 100 个，CLI 为 `--id`），供对比栏“只看已选”使用。九个多选参数 `abdc|ajg|cas|jcr_quartile|sjr_quartile|wos_index|source_type|broad_area|subcategory` 可重复传入，例如 `--abdc A* --abdc A` 或 `abdc=A%2A&abdc=A`；兼容单值及逗号分隔值，Python 查询接口也接受列表/元组。`ft50`/`utd24` 接受 `1` 或 `0`。`limit` 为 1–500。排序字段为 `title|abdc|ajg|wos_indexes|lists|impact_factor|jcr_quartile|sjr|cas_zone|subcategory`，方向 `order=asc|desc`。网页点击表头切换升降序。评级/分区的 asc 为最好等级在前，数值按大小排序；缺失在两种方向均最后；名单按本地命中数量、WoS/细分类按名称组合排序。CSV 沿用筛选和排序条件。
+筛选参数与 CLI 同名（连字符换成下划线）。`id` 按 journal_id 精确限定结果（可重复，最多 100 个，CLI 为 `--id`），供对比栏“只看已选”使用。九个多选参数 `abdc|ajg|cas|jcr_quartile|sjr_quartile|wos_index|source_type|broad_area|subcategory` 可重复传入，例如 `--abdc A* --abdc A` 或 `abdc=A%2A&abdc=A`；兼容单值及逗号分隔值，Python 查询接口也接受列表/元组。`ft50`/`utd24` 接受 `1` 或 `0`。`limit` 为 1–500。`min_docs`/`max_docs`（CLI `--min-docs`/`--max-docs`）按 SJR 2025 年发文量 `total_docs` 限定范围，无 SJR 数据的条目在使用该条件时被排除。排序字段为 `title|abdc|ajg|wos_indexes|lists|impact_factor|jcr_quartile|sjr|total_docs|cas_zone|subcategory`，方向 `order=asc|desc`。网页点击表头切换升降序。评级/分区的 asc 为最好等级在前，数值按大小排序；缺失在两种方向均最后；名单按本地命中数量、WoS/细分类按名称组合排序。CSV 沿用筛选和排序条件。
 
 首次在另一台机器重建需要 Python 3.10+、带 FTS5 和 JSON1 的 SQLite，以及 `openpyxl`：
 

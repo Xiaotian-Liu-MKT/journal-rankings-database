@@ -66,7 +66,7 @@ def run(url):
         assert api({"subcategory": "unknown-category"})["status"] == 400
         checks.append("exact leaf filter, API/CLI parity, invalid IDs and mismatched branches")
 
-        tops = page.evaluate("""() => ['#broad_area-trigger','#subcategory-trigger','#source_type-trigger','#min_if','.checkgrid','#clear'].map(selector => document.querySelector(selector).getBoundingClientRect().top)""")
+        tops = page.evaluate("""() => ['#broad_area-trigger','#subcategory-trigger','#source_type-trigger','#min_if','#min_docs','.checkgrid'].map(selector => document.querySelector(selector).getBoundingClientRect().top)""")
         assert max(tops) - min(tops) <= 1, tops
         first_row = page.locator("#rows tr").first
         expect(first_row.locator(".taxonomy-name")).to_have_text("Marketing")

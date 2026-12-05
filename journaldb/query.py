@@ -11,7 +11,7 @@ from .classifications import load_taxonomy, taxonomy_definition, taxonomy_metada
 
 
 SORT_FIELDS = ("title", "abdc", "ajg", "wos_indexes", "lists", "impact_factor",
-               "jcr_quartile", "sjr", "cas_zone", "subcategory")
+               "jcr_quartile", "sjr", "total_docs", "cas_zone", "subcategory")
 
 # These parameters deliberately accept more than one value.  They are shared
 # by the Python API, repeated HTTP query parameters, and repeated CLI flags.
@@ -192,6 +192,18 @@ def filters(params):
                        (f" AND json_extract(value,'$.subcategory_id') IN ({placeholders(subcategories)})" if subcategories else "") + ")")
         values.extend(broad_areas)
         values.extend(subcategories)
+    for field, op in (("min_docs", ">="), ("max_docs", "<=")):
+        if params.get(field) in (None, ""):
+            continue
+        try:
+            bound = float(params[field])
+        except (ValueError, TypeError):
+            raise ValueError(f"{field} 必须为非负有限数值") from None
+        import math
+        if not math.isfinite(bound) or bound < 0:
+            raise ValueError(f"{field} 必须为非负有限数值")
+        clauses.append(f"c.total_docs{op}?")
+        values.append(bound)
     if params.get("min_if") not in (None, ""):
         try:
             minimum = float(params["min_if"])
@@ -232,6 +244,7 @@ def selection(params):
         "impact_factor": "c.impact_factor",
         "jcr_quartile": "CASE c.jcr_quartile WHEN 'Q1' THEN 1 WHEN 'Q2' THEN 2 WHEN 'Q3' THEN 3 WHEN 'Q4' THEN 4 END",
         "sjr": "c.sjr",
+        "total_docs": "c.total_docs",
         "cas_zone": "CASE c.cas_zone WHEN 1 THEN 1 WHEN 2 THEN 2 WHEN 3 THEN 3 WHEN 4 THEN 4 END",
         "subcategory": "sort_subcategory(c.taxonomy_paths) COLLATE NOCASE",
     }

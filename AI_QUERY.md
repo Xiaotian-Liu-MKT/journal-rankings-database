@@ -11,7 +11,7 @@
 
 评级、分区、WoS、类型与两级学科可多选，重复 CLI 参数（如 `--abdc A* --abdc A`）或重复 API 参数表示同项 OR；不同字段仍是 AND。无选择表示不限，选全部已知值仍排除缺失。
 
-`search` 不支持自然语言条件解析。AI 应把“ABDC A* 且 UTD24”转换成 `--abdc 'A*' --utd24 1`；把“影响因子至少5”转换成 `--min-if 5`。未知评级、空值和名单 false 不等同于零。
+`search` 不支持自然语言条件解析。AI 应把“ABDC A* 且 UTD24”转换成 `--abdc 'A*' --utd24 1`；把“影响因子至少5”转换成 `--min-if 5`；把“年发文量 100–200 篇”转换成 `--min-docs 100 --max-docs 200`。未知评级、空值和名单 false 不等同于零。
 
 排序支持 `title`、`abdc`、`ajg`、`wos_indexes`、`lists`、`impact_factor`、`jcr_quartile`、`sjr`、`cas_zone`、`subcategory`，方向为 `asc`/`desc`，两个方向均将缺失放最后。ABDC/AJG/JCR/CAS 按等级排序（asc 最好在前）；名单按本地 FT50/UTD24 命中数量排序，0 为有效值；WoS 按索引名称组合、细分类按全部英文细分类名称组合排序。细分类不由大类回填。分页与 CSV 导出使用同一排序条件。
 
@@ -38,7 +38,7 @@
 
 `catalogue.issns`、`subjects`、`quality_flags` 为 JSON 数组文本。`ft50`、`utd24` 为 0/1；`cas_top` 为可空 0/1。所有缺失数值使用 SQL NULL。`abdc_year` 等字段指本地概览使用的来源版次。
 
-`jcr_quartile` 与 `sjr_quartile` 均为最佳分区。若用户问“某学科 Q1”，必须展开 JCR `categories` 并将学科与同一对象的分区配对。不要用跨学科最佳分区作答。
+`total_docs` 为 SJR 2025 源表 Total Docs. (2025)，即该刊 2025 年全部文献数（含社论、勘误等非研究条目）；`total_docs_3y`、`citable_docs_3y` 为近三年全部文献数与可引文献数（article、review、conference paper）。纯研究论文年均可用 `citable_docs_3y / 3` 估计并注明是估计。未被 SJR 收录的期刊三项为空，不是 0。`jcr_quartile` 与 `sjr_quartile` 均为最佳分区。若用户问“某学科 Q1”，必须展开 JCR `categories` 并将学科与同一对象的分区配对。不要用跨学科最佳分区作答。
 
 `wos_indexes` 是 SCIE/SSCI/AHCI/ESCI 四份新名录的匹配结果，`languages` 为来源提供的出版语言，两者均为 JSON 数组。用 `python -m journaldb search --wos-index SSCI` 或 API `wos_index=SSCI` 进行精确索引筛选。四份名录没有源年份，edition=`undated`、metric_year=NULL；不得用 JCR 2025 年字段替这些名单推断年份。空数组仅表示未匹配本地名录。
 

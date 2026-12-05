@@ -17,7 +17,7 @@ def run(url):
         page.goto(url, wait_until="networkidle", timeout=60000)
         expect(page.locator("#rows .journal-btn")).to_have_count(50, timeout=60000)
         page.wait_for_function("document.querySelector('#broad_area').options.length > 1")
-        expect(page.locator("thead [data-sort]")).to_have_count(10)
+        expect(page.locator("thead [data-sort]")).to_have_count(11)
         assert page.locator(".table-wrap").evaluate("node => node.scrollWidth <= node.clientWidth + 1")
         page.locator("#broad_area").select_option("area-1400", force=True)
         page.locator("#subcategory").select_option("asjc-1406", force=True)
@@ -47,7 +47,7 @@ def run(url):
                 return "\x1f".join(sorted(names, key=str.casefold)).casefold() or None
             return row[key]
 
-        keys = ["abdc", "ajg", "jcr_quartile", "cas_zone", "impact_factor", "sjr", "wos_indexes", "lists", "subcategory", "title"]
+        keys = ["abdc", "ajg", "jcr_quartile", "cas_zone", "impact_factor", "sjr", "total_docs", "wos_indexes", "lists", "subcategory", "title"]
         for key in keys:
             header = page.locator(f'thead [data-sort="{key}"]')
             for order in ("asc", "desc"):
@@ -65,7 +65,7 @@ def run(url):
                     assert present == sorted(present, reverse=order == "desc"), (key, order)
                     assert values == present + [None] * (len(values) - len(present)), (key, order, "missing placement")
                 expect(page.locator("#rows .journal-btn").first).to_have_text(page.evaluate("title => JournalTitle.format(title)", rows[0]["title"]))
-        checks.append("all ten headers toggle directions; ratings, numeric values and composite labels sort correctly")
+        checks.append("all eleven headers toggle directions; ratings, numeric values and composite labels sort correctly")
         checks.append("missing values remain last in both directions; zero list matches remain valid")
 
         page.locator('thead [data-sort="abdc"]').click()

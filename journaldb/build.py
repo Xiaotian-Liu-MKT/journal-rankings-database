@@ -87,6 +87,9 @@ def parse_csv(path, system):
                        "publisher": raw["Publisher"], "country": raw["Country"], "source_type": raw["Type"],
                        "categories": raw["Categories"].split("; "), "areas": raw["Areas"].split("; "),
                        "open_access": boolean(raw["Open Access"]), "h_index": number(raw["H index"], True),
+                       "total_docs": number(raw["Total Docs. (2025)"], True),
+                       "total_docs_3y": number(raw["Total Docs. (3years)"], True),
+                       "citable_docs_3y": number(raw["Citable Docs. (3years)"], True),
                        "sourceid": raw["Sourceid"]}
             title, ids = raw["Title"], re.split(r"[,;]", raw["Issn"])
         elif system == "AJG":
@@ -346,6 +349,8 @@ def summarize(jid, group):
               "impact_factor": unique("JCR", "impact_factor"), "jcr_quartile": min(quartiles) if quartiles else None,
               "jcr_year": 2025 if current.get("JCR") else None, "sjr": unique("SJR", "sjr"),
               "sjr_quartile": unique("SJR", "sjr_quartile"), "sjr_year": 2025 if current.get("SJR") else None,
+              "total_docs": unique("SJR", "total_docs"), "total_docs_3y": unique("SJR", "total_docs_3y"),
+              "citable_docs_3y": unique("SJR", "citable_docs_3y"),
               "ft50": bool(current.get("FT50")), "utd24": bool(current.get("UTD24")),
               "publisher": unique("AJG", "publisher") or unique("ABDC", "publisher") or unique("SJR", "publisher"),
               "country": unique("SJR", "country"), "source_type": unique("SJR", "source_type"),

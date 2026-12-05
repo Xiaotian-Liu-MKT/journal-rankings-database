@@ -253,6 +253,23 @@ class DatabaseTests(unittest.TestCase):
         self.assertTrue(all(r["impact_factor"] >= 5 and r["source_type"] == "journal" for r in page1["results"]))
         self.assertGreater(search(self.con, source_type="book series")["total"], 0)
 
+    def test_sjr_document_counts_filters_and_id_list(self):
+        jm = search(self.con, q="0022-2429")["results"][0]
+        sjr = [o for o in detail(self.con, jm["journal_id"])["observations"] if o["system"] == "SJR"][0]
+        self.assertEqual(jm["total_docs"], int(sjr["raw"]["Total Docs. (2025)"]))
+        self.assertEqual(jm["total_docs_3y"], int(sjr["raw"]["Total Docs. (3years)"]))
+        self.assertEqual(jm["citable_docs_3y"], int(sjr["raw"]["Citable Docs. (3years)"]))
+        ranged = search(self.con, min_docs="100", max_docs="200", sort="total_docs", order="desc", limit=50)
+        self.assertGreater(ranged["total"], 0)
+        values = [r["total_docs"] for r in ranged["results"]]
+        self.assertTrue(all(100 <= value <= 200 for value in values))
+        self.assertEqual(values, sorted(values, reverse=True))
+        ids = [r["journal_id"] for r in ranged["results"][:3]]
+        self.assertEqual({r["journal_id"] for r in search(self.con, id=ids)["results"]}, set(ids))
+        for params in ({"min_docs": "NaN"}, {"max_docs": "-1"}, {"id": [f"x{n}" for n in range(101)]}):
+            with self.assertRaises(ValueError):
+                search(self.con, **params)
+
     def test_all_sort_fields_rank_values_and_keep_missing_last(self):
         """Every public sort has an explicit value contract in both directions."""
         ranks = {

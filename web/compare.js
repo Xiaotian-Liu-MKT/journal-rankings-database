@@ -203,6 +203,8 @@
     { label: tr('JCR best quartile', 'JCR 最佳分区'), value: r => r.jcr_quartile, best: r => rank.jcr_quartile[r.jcr_quartile], metric: 'jcr' },
     { label: 'SJR', value: r => r.sjr, best: r => r.sjr == null ? null : -Number(r.sjr), metric: 'sjr' },
     { label: tr('SJR best quartile', 'SJR 最佳分区'), value: r => r.sjr_quartile, best: r => rank.sjr_quartile[r.sjr_quartile] },
+    { label: tr('Articles / yr (SJR 2025)', '年发文量（SJR 2025）'), value: r => r.total_docs },
+    { label: tr('Last 3 yrs: citable / all', '近三年：可引 / 全部'), value: r => r.total_docs_3y == null ? null : `${display(r.citable_docs_3y)} / ${r.total_docs_3y}` },
     { label: tr('CAS', '中科院分区'), value: r => r.cas_zone == null ? null : `Q${r.cas_zone}${r.cas_top ? ' · Top' : ''}`, best: r => rank.cas_zone[String(r.cas_zone)], metric: 'cas' },
     { label: tr('WoS index', 'WoS 索引'), value: r => (r.wos_indexes || []).join(' · ') },
     { label: tr('Subcategories', '细分类'), value: r => [...new Set((r.taxonomy_paths || []).map(path => path.subcategory_id).filter(Boolean))].map(taxonomyLabel).join('；') },

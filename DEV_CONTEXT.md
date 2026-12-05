@@ -27,6 +27,7 @@
 - CAS展示：网页及详情/选项用Q1–Q4，对应原始cas_zone 1–4；保留数值原件和API参数，不与JCR分区合并。
 - 指标解释：web/metric-info.js提供双语官方定义与来源；web/help-popover.js和help.css处理500ms悬停、键盘与触屏，数据值由app.js的data-metric标注。CAS明确为显示映射。
 - 品牌：web/brand/panda-emperor.png为用户提供的冰霜王座熊猫帝王原图，原样复制，融入冰蓝页眉并作favicon；静态同步至site/brand/。先前imagegen透明徽标panda-throne.png保留。
+- 年发文量：build.py 从 SJR 原表取 Total Docs. (2025)/(3years) 与 Citable Docs. (3years)，概览列 total_docs、total_docs_3y、citable_docs_3y（同版冲突置空）；min_docs/max_docs 筛选与 total_docs 排序在 query.py、static-client.js、CLI 同一契约；悬停说明 metric-info.js 类型 docs（edition 参数传 "三年全部|三年可引"）；表头允许按词换行（word-break:keep-all）以保持 1440px 无横向滚动。
 - 对比栏：web/compare.js/css，先于 app.js 加载；清单存 localStorage（journal-compare-v1，最多 10 本，仅本浏览器）；只看已选通过 id 多值参数（query.py、static-client.js、CLI --id 同一契约，最多 100 个）；对比视图逐行标最优；复制链接 ?compare=id,... 导入后从地址栏移除；重建后失效 id 按唯一 ISSN 找回。
 - Pages：`.github/workflows/pages.yml`，main推送部署site/。`sources/` 原始文件及 `data/` 由 .gitignore 排除，不上Git。
 - 维护边界：新增版次需同步来源识别与 current 年份配置；不得用历史评级填补新版本缺失。不默认生成诊断文件或运行日志。

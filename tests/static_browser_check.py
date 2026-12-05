@@ -94,7 +94,7 @@ def run(url):
         page.locator("#cas").select_option("1", force=True)
         cas = api({"cas": "1"})["body"]
         expect(page.locator("#result-summary")).to_contain_text(f"共 {cas['total']:,} 条")
-        assert all(text.startswith("Q1") for text in page.locator("#rows tr td:nth-child(9)").all_inner_texts())
+        assert all(text.startswith("Q1") for text in page.locator("#rows tr td:nth-child(10)").all_inner_texts())
         page.locator("#rows .journal-btn").first.click()
         expect(page.locator("#detail-body .profile")).to_contain_text("Q1")
         page.keyboard.press("Escape")

@@ -55,6 +55,7 @@
     element.setAttribute('aria-label', tr('Explain ', '说明：') + title + ' · ' + value);
     return element;
   };
+  const docsEdition = record => `${record.total_docs_3y ?? ''}|${record.citable_docs_3y ?? ''}`;
   const cell = content => {
     const td = node('td');
     td.append(content instanceof Node ? content : document.createTextNode(display(content)));
@@ -125,7 +126,7 @@
   }
   function messageRow(message) {
     const row = node('tr');
-    row.append(node('td', message, {colspan: '10', class: 'empty'}));
+    row.append(node('td', message, {colspan: '11', class: 'empty'}));
     $('#rows').replaceChildren(row);
   }
   function render(data) {
@@ -155,6 +156,7 @@
       row.append(title, cell(explain(badge(record.abdc), 'abdc', record.abdc)), cell(explain(badge(record.ajg), 'ajg', record.ajg)), cell(lists), cell(indexes),
         cell(explain(node('span', display(record.impact_factor), {class: 'num'}), 'jif', record.impact_factor)), cell(explain(badge(record.jcr_quartile), 'jcr', record.jcr_quartile)),
         cell(explain(node('span', sjr, {class: 'num'}), 'sjr', sjr)),
+        cell(explain(node('span', display(record.total_docs), {class: 'num'}), 'docs', record.total_docs, docsEdition(record))),
         cell(explain(node('span', zone), 'cas', record.cas_zone == null ? null : `Q${record.cas_zone}`)), cell(taxonomySummary(record)));
       body.append(row);
     }
@@ -209,7 +211,8 @@
     h_index: ['H-index', 'H 指数'], source_type: ['Publication type', '出版物类型'], areas: ['Areas', '领域'],
     sourceid: ['SJR source ID', 'SJR 来源 ID'], start_year: ['Start year', '创刊年'],
     member: ['List inclusion', '名单收录'], web_of_science: ['Web of Science index', 'Web of Science 索引'],
-    sjr: ['SJR', 'SJR'], sjr_quartile: ['SJR best quartile', 'SJR 最佳分区']
+    sjr: ['SJR', 'SJR'], sjr_quartile: ['SJR best quartile', 'SJR 最佳分区'],
+    total_docs: ['Documents (2025)', '2025 年文献数'], total_docs_3y: ['Documents (last 3 years)', '近三年文献数'], citable_docs_3y: ['Citable documents (last 3 years)', '近三年可引文献数']
   };
   const metricName = key => metricNames[key] ? tr(...metricNames[key]) : key;
   const metricValue = value => {
@@ -303,7 +306,9 @@
     profile.append(
       profileCard('ABDC 2025', journal.abdc, 'abdc', '2025'), profileCard('AJG 2024', journal.ajg, 'ajg', '2024'),
       profileCard('JIF', journal.impact_factor, 'jif'), profileCard(tr('JCR best quartile', 'JCR 最佳分区'), journal.jcr_quartile, 'jcr'),
-      profileCard('SJR', sjrValue, 'sjr'), profileCard('CAS', journal.cas_zone == null ? null : `Q${journal.cas_zone}${journal.cas_top ? ' · Top' : ''}`, 'cas')
+      profileCard('SJR', sjrValue, 'sjr'), profileCard(tr('Articles / yr (SJR 2025)', '年发文量（SJR 2025）'), journal.total_docs, 'docs', docsEdition(journal)),
+      profileCard(tr('Citable, last 3 yrs', '近三年可引文献'), journal.citable_docs_3y == null ? null : `${journal.citable_docs_3y}${journal.total_docs_3y == null ? '' : ' / ' + journal.total_docs_3y}`),
+      profileCard('CAS', journal.cas_zone == null ? null : `Q${journal.cas_zone}${journal.cas_top ? ' · Top' : ''}`, 'cas')
     );
     overview.append(profile);
     const coverage = node('section', undefined, {class: 'detail-coverage', 'aria-label': tr('Indexes and list coverage', '索引与名单收录')});
