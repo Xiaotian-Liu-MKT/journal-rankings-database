@@ -60,10 +60,10 @@ def serve(database=DEFAULT_DB, port=8765, open_browser=False):
             if parsed.path in ("/", "/index.html"):
                 self.respond(200, (ROOT / "web" / "index.html").read_bytes(), "text/html; charset=utf-8")
                 return
-            if parsed.path in ("/static-client.js", "/i18n.js", "/app.js", "/journal-title.js", "/metric-info.js", "/help-popover.js", "/multi-select.js", "/special-issues.js"):
+            if parsed.path in ("/static-client.js", "/i18n.js", "/app.js", "/journal-title.js", "/metric-info.js", "/help-popover.js", "/multi-select.js", "/special-issues.js", "/compare.js"):
                 self.respond(200, (ROOT / "web" / parsed.path[1:]).read_bytes(), "application/javascript; charset=utf-8")
                 return
-            if parsed.path in ("/help.css", "/detail.css", "/multi-select.css", "/special-issues.css"):
+            if parsed.path in ("/help.css", "/detail.css", "/multi-select.css", "/special-issues.css", "/compare.css"):
                 self.respond(200, (ROOT / "web" / parsed.path[1:]).read_bytes(), "text/css; charset=utf-8")
                 return
             if parsed.path in ("/brand/panda-throne.png", "/brand/panda-emperor.png"):

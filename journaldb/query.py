@@ -16,7 +16,8 @@ SORT_FIELDS = ("title", "abdc", "ajg", "wos_indexes", "lists", "impact_factor",
 # These parameters deliberately accept more than one value.  They are shared
 # by the Python API, repeated HTTP query parameters, and repeated CLI flags.
 MULTI_FILTERS = ("abdc", "ajg", "cas", "jcr_quartile", "sjr_quartile",
-                 "wos_index", "source_type", "broad_area", "subcategory")
+                 "wos_index", "source_type", "broad_area", "subcategory", "id")
+MAX_ID_FILTER = 100
 
 
 def _json_list(value):
@@ -136,6 +137,13 @@ def filters(params):
                 values.append(fts)
             if acronym:
                 values.append(acronym)
+    # Explicit journal_id list (the web compare tray's "selected only" view).
+    ids = multi_values(params, "id")
+    if ids:
+        if len(ids) > MAX_ID_FILTER:
+            raise ValueError(f"id 最多 {MAX_ID_FILTER} 个")
+        clauses.append(f"c.journal_id IN ({placeholders(ids)})")
+        values.extend(ids)
     allowed = {"abdc": ("A*", "A", "B", "C"), "ajg": ("4*", "4", "3", "2", "1"),
                "cas": ("1", "2", "3", "4"), "jcr_quartile": ("Q1", "Q2", "Q3", "Q4"),
                "sjr_quartile": ("Q1", "Q2", "Q3", "Q4"),

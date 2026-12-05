@@ -29,6 +29,8 @@
       const value = control.type === 'checkbox' ? (control.checked ? '1' : '') : control.value.trim();
       if (value) values[control.dataset.param] = value;
     });
+    const compareIds = window.JournalCompare?.filterIds();
+    if (compareIds) values.id = compareIds;
     return values;
   };
   const queryString = values => {
@@ -134,8 +136,13 @@
       const row = node('tr');
       const button = node('button', journalTitle(record.title), {class: 'journal-btn', type: 'button'});
       button.addEventListener('click', () => openDetail(record.journal_id));
-      const title = cell(button);
-      if (record.issns?.length) title.append(node('span', record.issns.join(' · '), {class: 'issn'}));
+      const titleText = node('div', undefined, {class: 'title-cell__text'});
+      titleText.append(button);
+      if (record.issns?.length) titleText.append(node('span', record.issns.join(' · '), {class: 'issn'}));
+      const titleWrap = node('div', undefined, {class: 'title-cell'});
+      if (window.JournalCompare) titleWrap.append(window.JournalCompare.rowControl(record));
+      titleWrap.append(titleText);
+      const title = cell(titleWrap);
       const lists = node('div', undefined, {class: 'badges'});
       if (record.ft50) lists.append(explain(badge('FT50'), 'ft50', 'FT50'));
       if (record.utd24) lists.append(explain(badge('UTD24'), 'utd24', 'UTD24'));
@@ -266,6 +273,7 @@
     if (preserveCurrentView && $('#detail').open && $('#detail-body').childElementCount) state.detailView = captureDetailView();
     const journal = data.journal;
     $('#detail-title').textContent = journalTitle(journal.title);
+    $('#detail-compare')?.replaceChildren(...(window.JournalCompare ? [window.JournalCompare.detailControl(journal)] : []));
     const body = $('#detail-body');
     const shell = node('div', undefined, {class: 'detail-shell'});
     const tabs = node('div', undefined, {class: 'detail-tabs', role: 'tablist', 'aria-label': tr('Journal detail sections', '期刊详情分区')});
@@ -446,6 +454,7 @@
       return;
     }
     $('#detail-title').textContent = tr('Journal details', '期刊详情');
+    $('#detail-compare')?.replaceChildren();
     $('#detail-body').replaceChildren(node('p', tr('Loading sources and history…', '正在加载来源与历史…'), {class: 'loading'}));
     try {
       const response = await fetch('/api/journals/' + encodeURIComponent(id));
@@ -535,7 +544,8 @@
     populateTaxonomyControls();
     if ($('#detail').open && state.detailData) renderDetail(state.detailData, true);
   });
-  window.JournalApp = { openDetail };
+  window.addEventListener('journal-compare-change', event => { if (event.detail?.filterChanged) load(true); });
+  window.JournalApp = { openDetail, taxonomy: () => taxonomy().nodes || [] };
   metadata();
   load();
 })();

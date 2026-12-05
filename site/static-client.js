@@ -172,8 +172,11 @@
     if (!sortFields.includes(sort)) throw new Error(msg('Unsupported sort field.', '不支持的排序字段。'));
     if (!['asc', 'desc'].includes(order)) throw new Error(msg('Sort order must be asc or desc.', '排序方向必须为 asc 或 desc。'));
     exact.forEach(([parameter, , allowed]) => { if (selections.get(parameter).some(value => !allowed.has(value))) throw new Error(msg(`Invalid ${parameter} parameter.`, `${parameter} 参数无效。`)); });
+    const ids = new Set(multiParameter(search, 'id'));
+    if (ids.size > 100) throw new Error(msg('At most 100 id values.', 'id 最多 100 个。'));
     const exactTitle = normalize(query);
     let matched = records.filter(record => {
+      if (ids.size && !ids.has(record.journal_id)) return false;
       const text = normalize([record.title, ...(record.normalized_aliases || []), ...(record.issns || []), ...(record.subjects || []), record.search_text || ''].join(' '));
       const acronymMatch = !!acronym && (record.search_acronyms || []).includes(acronym);
       if (q.length && !acronymMatch && !q.every(token => /^[0-9X]{8}$/.test(token.toUpperCase()) ? (record.issns || []).some(issn => normalizedISSN(issn) === token.toUpperCase()) : text.includes(token))) return false;
