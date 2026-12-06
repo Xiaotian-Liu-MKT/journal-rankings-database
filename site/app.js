@@ -133,6 +133,7 @@
     state.total = data.total;
     const body = $('#rows');
     body.replaceChildren();
+    const headings = [...document.querySelectorAll('.results-table thead th')].map(th => th.textContent.trim());
     for (const record of data.results) {
       const row = node('tr');
       const button = node('button', journalTitle(record.title), {class: 'journal-btn', type: 'button'});
@@ -158,6 +159,12 @@
         cell(explain(node('span', sjr, {class: 'num'}), 'sjr', sjr)),
         cell(explain(node('span', display(record.total_docs), {class: 'num'}), 'docs', record.total_docs, docsEdition(record))),
         cell(explain(node('span', zone), 'cas', record.cas_zone == null ? null : `Q${record.cas_zone}`)), cell(taxonomySummary(record)));
+      // Phone card layout reads data-label and hides empty metrics.
+      [...row.cells].forEach((td, index) => {
+        if (!index) return;
+        td.dataset.label = headings[index] || '';
+        if (td.textContent.trim() === '—') td.classList.add('is-empty');
+      });
       body.append(row);
     }
     if (!data.results.length) messageRow(tr('No records match these filters.', '没有符合条件的记录。'));
@@ -304,9 +311,9 @@
     const profile = node('div', undefined, {class: 'profile'});
     const sjrValue = journal.sjr == null ? null : `${journal.sjr}${journal.sjr_quartile ? ` · ${journal.sjr_quartile}` : ''}`;
     profile.append(
-      profileCard('ABDC 2025', journal.abdc, 'abdc', '2025'), profileCard('AJG 2024', journal.ajg, 'ajg', '2024'),
+      profileCard('ABDC', journal.abdc, 'abdc', '2025'), profileCard('AJG', journal.ajg, 'ajg', '2024'),
       profileCard('JIF', journal.impact_factor, 'jif'), profileCard(tr('JCR best quartile', 'JCR 最佳分区'), journal.jcr_quartile, 'jcr'),
-      profileCard('SJR', sjrValue, 'sjr'), profileCard(tr('Articles / yr (SJR 2025)', '年发文量（SJR 2025）'), journal.total_docs, 'docs', docsEdition(journal)),
+      profileCard('SJR', sjrValue, 'sjr'), profileCard(tr('Articles / yr', '年发文量'), journal.total_docs, 'docs', docsEdition(journal)),
       profileCard(tr('Citable, last 3 yrs', '近三年可引文献'), journal.citable_docs_3y == null ? null : `${journal.citable_docs_3y}${journal.total_docs_3y == null ? '' : ' / ' + journal.total_docs_3y}`),
       profileCard('CAS', journal.cas_zone == null ? null : `Q${journal.cas_zone}${journal.cas_top ? ' · Top' : ''}`, 'cas')
     );
