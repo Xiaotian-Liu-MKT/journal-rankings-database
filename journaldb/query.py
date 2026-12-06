@@ -8,6 +8,7 @@ from . import DEFAULT_DB
 from .build import norm
 from .acronyms import acronym_key, matches_acronym, search_text
 from .classifications import load_taxonomy, taxonomy_definition, taxonomy_metadata
+from .title_search import index_for
 
 
 SORT_FIELDS = ("title", "abdc", "ajg", "wos_indexes", "lists", "impact_factor",
@@ -65,6 +66,10 @@ def connect(path=DEFAULT_DB):
     con = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     con.create_function("matches_acronym", 2, matches_acronym, deterministic=True)
+    # Title search runs against an in-memory index of this database's aliases.
+    index = index_for(path)
+    con.create_function("title_hit", 2, lambda journal_id, query: int(index.hit(journal_id, index.prepare(query))), deterministic=True)
+    con.create_function("title_rank", 2, lambda journal_id, query: index.rank(journal_id, index.prepare(query)), deterministic=True)
     # These UDFs only derive sort keys from the immutable catalogue JSON.  They
     # are registered per read-only connection and never update source data.
     labels = {node["id"]: node.get("label_en", "")
@@ -121,20 +126,11 @@ def filters(params):
             clauses.append("c.journal_id IN (SELECT journal_id FROM identifiers WHERE issn=?)")
             values.append(compact[:4] + "-" + compact[4:])
         else:
-            # Literal substring plus normalized alias matching, never execute user FTS syntax.
-            tokens = re.findall(r"\w+", norm(q), flags=re.UNICODE)
-            fts = " AND ".join('"' + token.replace('"', '""') + '"*' for token in tokens)
-            normalized = norm(q)
+            # Titles and aliases only (see title_search.py); subjects use their own filters.
             acronym = acronym_key(q)
-            clauses.append("(c.search_text LIKE ? ESCAPE '\\'" +
-                           (" OR c.journal_id IN (SELECT journal_id FROM aliases WHERE normalized_title LIKE ? ESCAPE '\\')" if normalized else "") +
-                           (" OR c.journal_id IN (SELECT journal_id FROM journal_search WHERE journal_search MATCH ?)" if fts else "") +
+            clauses.append("(title_hit(c.journal_id, ?)" +
                            (" OR c.journal_id IN (SELECT journal_id FROM aliases WHERE matches_acronym(title, ?))" if acronym else "") + ")")
-            values.append(like(q))
-            if normalized:
-                values.append(like(normalized))
-            if fts:
-                values.append(fts)
+            values.append(q)
             if acronym:
                 values.append(acronym)
     # Explicit journal_id list (the web compare tray's "selected only" view).
@@ -227,14 +223,9 @@ def selection(params):
         raise ValueError("order 必须为 asc 或 desc")
     priority = ""
     if params.get("q") and sort == "title":
-        # A full journal title should be the first result even if all query tokens
-        # also occur in other journals' subject labels.
-        priority = "NOT EXISTS(SELECT 1 FROM aliases a WHERE a.journal_id=c.journal_id AND a.normalized_title=?),"
-        values.append(norm(search_text(params["q"])))
-        acronym = acronym_key(params["q"])
-        if acronym:
-            priority += "NOT EXISTS(SELECT 1 FROM aliases a WHERE a.journal_id=c.journal_id AND matches_acronym(a.title, ?)),"
-            values.append(acronym)
+        # Relevance tiers: exact title, initials, title prefix, phrase, all words.
+        priority = "title_rank(c.journal_id, ?),"
+        values.append(search_text(str(params["q"]).strip()))
     expressions = {
         "title": "c.title COLLATE NOCASE",
         "abdc": "CASE c.abdc WHEN 'A*' THEN 1 WHEN 'A' THEN 2 WHEN 'B' THEN 3 WHEN 'C' THEN 4 END",
@@ -272,7 +263,13 @@ def search(con, **params):
         obj = decode(row)
         obj.pop("search_text", None)
         results.append(obj)
-    return {"results": results, "total": total, "limit": limit, "offset": offset}
+    response = {"results": results, "total": total, "limit": limit, "offset": offset}
+    q = search_text(str(params.get("q", "")).strip())
+    if q and not re.fullmatch(r"\d{7}[\dX]", re.sub(r"[\s-]", "", q).upper()):
+        corrections = index_for(con.execute("PRAGMA database_list").fetchone()[2]).prepare(q).corrections
+        if corrections:
+            response["corrections"] = corrections
+    return response
 
 
 def detail(con, journal_id):

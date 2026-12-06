@@ -4,7 +4,7 @@
 
 ## 推荐流程
 
-1. 用 `python -m journaldb search "刊名、缩写或ISSN"` 查候选。支持从来源刊名生成的首字母缩写（如 `ejm` → European Journal of Marketing），忽略大小写，可省略 of/and/the 等连接词，也接受 `E.J.M.`。默认排序依次优先完整标准化刊名、完整缩写，再按刊名排列；其余检索支持词项前缀及原文子串。缩写可能对应多本刊物，保留全部候选，不用于实体合并，也不作为官方别名。
+1. 用 `python -m journaldb search "刊名、缩写或ISSN"` 查候选。支持从来源刊名生成的首字母缩写（如 `ejm` → European Journal of Marketing），忽略大小写，可省略 of/and/the 等连接词，也接受 `E.J.M.`。文字检索只匹配刊名与别名（含 ISSN、缩写），不匹配学科标签；按学科查用 `--broad-area`/`--subcategory` 或 `--subject`。每个词须在刊名中出现：词首前缀或同词根均可（economics/economical/economic 互通，marketing/market 互通），词序不限。某词在全部刊名中都对不上时按拼写最接近的常见刊名词自动纠正，结果附 `corrections`（如 markting → marketing），缩写不纠正。默认排序按匹配度：完整刊名 > 缩写 > 刊名以检索词开头 > 检索词连续出现 > 其余；同档内字面吻合优先于仅同词根，再按刊名短、刊名字母序。缩写可能对应多本刊物，保留全部候选，不用于实体合并，也不作为官方别名。
 2. 查询返回多个候选时先核对 ISSN、别名、出版类型与来源。按 ISSN 查询也可能返回多个有歧义的条目，不能任意取第一条。
 3. 对选中 `journal_id` 运行 `python -m journaldb show <id>`，核对版次与质量标记，读取各学科分区、原始名次和历史评级。
 4. 给用户回答时标注体系、版次和本地来源；例如“ABDC 2025：A*；AJG 2024：4*”。JCR 指标年须写“源表标注 2025，未独立核验”。

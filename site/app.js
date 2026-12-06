@@ -170,7 +170,9 @@
     if (!data.results.length) messageRow(tr('No records match these filters.', '没有符合条件的记录。'));
     const start = state.total ? data.offset + 1 : 0;
     const end = Math.min(data.offset + data.limit, state.total);
-    $('#result-summary').textContent = tr(`Showing ${start}–${end} of ${state.total.toLocaleString()}`, `显示 ${start}–${end} 条，共 ${state.total.toLocaleString()} 条`);
+    const corrected = (data.corrections || []).map(c => `${c.from} → ${c.to}`).join(', ');
+    const correction = corrected ? tr(` · spelling corrected: ${corrected}`, ` · 已纠正拼写：${corrected}`) : '';
+    $('#result-summary').textContent = tr(`Showing ${start}–${end} of ${state.total.toLocaleString()}`, `显示 ${start}–${end} 条，共 ${state.total.toLocaleString()} 条`) + correction;
     $('#page-label').textContent = state.total ? tr(`Page ${Math.floor(data.offset / data.limit) + 1} of ${Math.ceil(state.total / data.limit)}`, `第 ${Math.floor(data.offset / data.limit) + 1} 页 / 共 ${Math.ceil(state.total / data.limit)} 页`) : '—';
     sortIndicators();
     controls(true);

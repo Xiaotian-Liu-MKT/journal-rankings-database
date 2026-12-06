@@ -48,7 +48,7 @@
         <div class="filter-actions"><button class="button alt" id="clear" type="button" data-i18n="clear">Clear</button></div>
       </div></details>
       <section aria-live="polite">
-        <form class="searchbar" id="searchform"><label class="visually-hidden" for="q" data-i18n="searchLabel">Search journals</label><input id="q" data-param="q" autocomplete="off" placeholder="Search title, abbreviation (e.g. EJM), ISSN, or subject" aria-label="Search title, abbreviation (e.g. EJM), ISSN, or subject"><select id="sort" data-param="sort" aria-label="Sort"><option value="title" data-i18n="sortTitle">Sort by title</option><option value="impact_factor" data-i18n="sortJif">Sort by JIF</option><option value="sjr" data-i18n="sortSjr">Sort by SJR</option><option value="total_docs" data-i18n="sortDocs">Sort by articles per year</option><option value="abdc" data-i18n="sortAbdc">Sort by ABDC</option><option value="ajg" data-i18n="sortAjg">Sort by AJG</option><option value="jcr_quartile" data-i18n="sortJcr">Sort by JCR quartile</option><option value="cas_zone" data-i18n="sortCas">Sort by CAS</option><option value="wos_indexes" data-i18n="sortWos">Sort by WoS index</option><option value="lists" data-i18n="sortLists">Sort by list inclusion</option><option value="subcategory" data-i18n="sortSubcategory">Sort by subcategory</option></select><button class="button" type="submit" data-i18n="search">Search</button></form>
+        <form class="searchbar" id="searchform"><label class="visually-hidden" for="q" data-i18n="searchLabel">Search journals</label><input id="q" data-param="q" autocomplete="off" placeholder="Search journal title, abbreviation (e.g. EJM), or ISSN" aria-label="Search journal title, abbreviation (e.g. EJM), or ISSN"><select id="sort" data-param="sort" aria-label="Sort"><option value="title" data-i18n="sortTitle">Sort by best match</option><option value="impact_factor" data-i18n="sortJif">Sort by JIF</option><option value="sjr" data-i18n="sortSjr">Sort by SJR</option><option value="total_docs" data-i18n="sortDocs">Sort by articles per year</option><option value="abdc" data-i18n="sortAbdc">Sort by ABDC</option><option value="ajg" data-i18n="sortAjg">Sort by AJG</option><option value="jcr_quartile" data-i18n="sortJcr">Sort by JCR quartile</option><option value="cas_zone" data-i18n="sortCas">Sort by CAS</option><option value="wos_indexes" data-i18n="sortWos">Sort by WoS index</option><option value="lists" data-i18n="sortLists">Sort by list inclusion</option><option value="subcategory" data-i18n="sortSubcategory">Sort by subcategory</option></select><button class="button" type="submit" data-i18n="search">Search</button></form>
         <div class="compare-filter-note" id="compare-filter-note" hidden></div>
         <div class="results-head"><div><h3 data-i18n="results">Results</h3><span id="result-summary">Ready</span></div><a class="export" id="export-link" href="/api/export.csv" data-i18n="export">Export CSV</a></div>
         <div class="table-wrap"><table class="results-table"><thead><tr><th aria-sort="ascending"><button data-sort="title" data-i18n="journal">Journal</button></th><th><button data-sort="abdc" data-i18n="abdc">ABDC</button></th><th><button data-sort="ajg" data-i18n="ajg">AJG</button></th><th><button data-sort="lists" data-i18n="lists">Lists</button></th><th><button data-sort="wos_indexes" data-i18n="wos">WoS index</button></th><th><button data-sort="impact_factor">JIF</button></th><th><button data-sort="jcr_quartile" data-i18n="jcr">JCR best quartile</button></th><th><button data-sort="sjr" data-i18n="sjr">SJR / best quartile</button></th><th><button data-sort="total_docs" data-i18n="docs">Articles / yr</button></th><th><button data-sort="cas_zone" data-i18n="cas">CAS</button></th><th><button data-sort="subcategory" id="classification-heading">Unified classification</button></th></tr></thead><tbody id="rows"><tr><td colspan="11" class="loading">Loading…</td></tr></tbody></table></div>
@@ -60,13 +60,14 @@
     <section id="view-special-issues" class="si-view" hidden></section>
   </main>
   <dialog id="detail" aria-labelledby="detail-title"><div class="drawer-head"><h2 id="detail-title">期刊详情</h2><div class="drawer-actions"><span id="detail-compare"></span><button class="drawer-close" id="close-detail" aria-label="关闭详情">×</button></div></div><div class="drawer-body" id="detail-body"></div></dialog>
-  <script src="i18n.js?v=88661c016738"></script>
-  <script src="static-client.js?v=d74726b8733c"></script>
+  <script src="i18n.js?v=e0bc05e1a04d"></script>
+  <script src="title-search.js?v=43a21ea54e15"></script>
+  <script src="static-client.js?v=b8dd27050fb2"></script>
   <script src="metric-info.js?v=eeeb1f0d2a81"></script>
   <script src="journal-title.js?v=92738b128b86"></script>
   <script src="multi-select.js?v=4e3e580601c8"></script>
   <script src="compare.js?v=84350641537a"></script>
-  <script src="app.js?v=1f3a5a668b5b"></script>
+  <script src="app.js?v=0b1f476cf953"></script>
   <script src="help-popover.js?v=96e6e84c053a"></script>
   <script src="special-issues.js?v=48f2a37e38c6"></script>
 

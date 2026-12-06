@@ -300,13 +300,16 @@ class DatabaseTests(unittest.TestCase):
         # fields, allowing the whole result set to be checked rather than just a page.
         for field in fields:
             for order in ("asc", "desc"):
-                rows = search(self.con, q="academy", sort=field, order=order, limit=500)["results"]
+                # With a query, the title sort is by relevance tier first (test_title_search).
+                params = {"ft50": 1} if field == "title" else {"q": "academy"}
+                rows = search(self.con, sort=field, order=order, limit=500, **params)["results"]
                 keys = [value(row, field) for row in rows]
                 first_missing = next((index for index, key in enumerate(keys) if key is None), len(keys))
                 self.assertTrue(all(key is not None for key in keys[:first_missing]), (field, order))
                 self.assertTrue(all(key is None for key in keys[first_missing:]), (field, order))
                 present = keys[:first_missing]
-                expected = sorted(present, reverse=order == "desc")
+                # SQLite sorts the text composites with NOCASE.
+                expected = sorted(present, key=lambda key: key.casefold() if isinstance(key, str) else key, reverse=order == "desc")
                 self.assertEqual(present, expected, (field, order))
 
         page1 = search(self.con, q="academy", sort="abdc", limit=10, offset=0)["results"]

@@ -77,7 +77,6 @@
   }
   const asText = value => String(value ?? '').toLocaleLowerCase();
   const normalize = value => asText(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/^the\s+/, '');
-  const queryTokens = value => normalize(value).split(/\s+/).filter(Boolean);
   const acronymKey = value => {
     const text = String(value ?? '').trim().toLowerCase();
     if (!/^[a-z][a-z.\s-]*$/.test(text)) return '';
@@ -120,12 +119,15 @@
     const value = record[key];
     return value === null || value === undefined || value === '' ? null : Number(value);
   }
-  function compare(a, b, key, order, exactTitle, acronym, nodes) {
-    if (key === 'title' && exactTitle) {
-      const exactA = normalize(a.title) === exactTitle || (a.normalized_aliases || []).includes(exactTitle), exactB = normalize(b.title) === exactTitle || (b.normalized_aliases || []).includes(exactTitle);
-      if (exactA !== exactB) return exactA ? -1 : 1;
-      const acronymA = !!acronym && (a.search_acronyms || []).includes(acronym), acronymB = !!acronym && (b.search_acronyms || []).includes(acronym);
-      if (acronymA !== acronymB) return acronymA ? -1 : 1;
+  const titleIndexes = new WeakMap();
+  function titleIndex(records) {
+    if (!titleIndexes.has(records)) titleIndexes.set(records, window.JournalTitleSearch.build(records));
+    return titleIndexes.get(records);
+  }
+  function compare(a, b, key, order, ranks, nodes) {
+    if (key === 'title' && ranks) {
+      const difference = ranks.get(a.journal_id) - ranks.get(b.journal_id);
+      if (difference) return difference;
     }
     const av = sortValue(a, key, nodes), bv = sortValue(b, key, nodes);
     const missingA = av === null || av === undefined || av === '';
@@ -156,7 +158,10 @@
     const acronym = acronymKey(search.get('q'));
     const rawQuery = String(search.get('q') || '').trim();
     const query = /^(?:[a-z][.\s-]+)+[a-z]\.?$/i.test(rawQuery) && acronym ? acronym : rawQuery;
-    const q = queryTokens(query);
+    const compactQuery = query.replace(/[\s-]/g, '').toUpperCase();
+    const issnQuery = /^\d{7}[\dX]$/.test(compactQuery) ? compactQuery : '';
+    const index = query && !issnQuery ? titleIndex(records) : null;
+    const prepared = index ? index.prepare(query) : null;
     const exact = [['abdc', 'abdc', new Set(['A*', 'A', 'B', 'C'])], ['ajg', 'ajg', new Set(['4*', '4', '3', '2', '1'])], ['cas', 'cas_zone', new Set(['1', '2', '3', '4'])], ['jcr_quartile', 'jcr_quartile', new Set(['Q1', 'Q2', 'Q3', 'Q4'])], ['sjr_quartile', 'sjr_quartile', new Set(['Q1', 'Q2', 'Q3', 'Q4'])], ['source_type', 'source_type', new Set(['journal', 'book series', 'conference and proceedings', 'trade journal'])]];
     const selections = new Map(exact.map(([parameter, , allowed]) => [parameter, multiParameter(search, parameter)]));
     const minIF = nullableNumber(search.get('min_if'), msg('Minimum JIF', '最低 JIF'));
@@ -176,12 +181,11 @@
     exact.forEach(([parameter, , allowed]) => { if (selections.get(parameter).some(value => !allowed.has(value))) throw new Error(msg(`Invalid ${parameter} parameter.`, `${parameter} 参数无效。`)); });
     const ids = new Set(multiParameter(search, 'id'));
     if (ids.size > 100) throw new Error(msg('At most 100 id values.', 'id 最多 100 个。'));
-    const exactTitle = normalize(query);
     let matched = records.filter(record => {
       if (ids.size && !ids.has(record.journal_id)) return false;
-      const text = normalize([record.title, ...(record.normalized_aliases || []), ...(record.issns || []), ...(record.subjects || []), record.search_text || ''].join(' '));
-      const acronymMatch = !!acronym && (record.search_acronyms || []).includes(acronym);
-      if (q.length && !acronymMatch && !q.every(token => /^[0-9X]{8}$/.test(token.toUpperCase()) ? (record.issns || []).some(issn => normalizedISSN(issn) === token.toUpperCase()) : text.includes(token))) return false;
+      // Titles and aliases only (title-search.js); subjects use their own filters.
+      if (issnQuery && !(record.issns || []).some(issn => normalizedISSN(issn) === issnQuery)) return false;
+      if (prepared && !(acronym && (record.search_acronyms || []).includes(acronym)) && !index.hit(record.journal_id, prepared)) return false;
       if (exact.some(([parameter, field]) => selections.get(parameter).length && !selections.get(parameter).includes(String(record[field] ?? '')))) return false;
       if (ft50 !== null && record.ft50 !== ft50) return false;
       if (utd24 !== null && record.utd24 !== utd24) return false;
@@ -194,9 +198,11 @@
       if (search.get('subject') && !normalize(record.subjects?.join(' ')).includes(normalize(search.get('subject')))) return false;
       return minIF === null || (record.impact_factor !== null && record.impact_factor !== undefined && Number(record.impact_factor) >= minIF);
     });
-    matched = matched.slice().sort((a, b) => compare(a, b, sort, order, exactTitle, acronym, nodes)
+    const ranks = prepared && sort === 'title' ? new Map(matched.map(record => [record.journal_id, index.rank(record.journal_id, prepared)])) : null;
+    matched = matched.slice().sort((a, b) => compare(a, b, sort, order, ranks, nodes)
       || (sort === 'title' ? 0 : normalize(a.title).localeCompare(normalize(b.title), 'en'))
       || String(a.journal_id).localeCompare(String(b.journal_id), 'en'));
+    if (prepared?.corrections.length) matched.corrections = prepared.corrections;
     return matched;
   }
   async function api(url, signal) {
@@ -220,7 +226,9 @@
         const records = await catalogue(); ensureNotAborted(signal);
         const all = filterAndSort(records, url.searchParams, (await manifest()).taxonomy); const limit = Number(url.searchParams.get('limit') || 50); const offset = Number(url.searchParams.get('offset') || 0);
         if (!Number.isInteger(limit) || limit < 1 || limit > 500 || !Number.isInteger(offset) || offset < 0) throw new Error(msg('Invalid pagination parameters.', '分页参数无效。'));
-        return jsonResponse({ results: all.slice(offset, offset + limit), total: all.length, limit, offset });
+        const body = { results: all.slice(offset, offset + limit), total: all.length, limit, offset };
+        if (all.corrections) body.corrections = all.corrections;
+        return jsonResponse(body);
       } catch (error) { return errorResponse(error.message); }
     }
     return null;
