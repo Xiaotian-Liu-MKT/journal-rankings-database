@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "scope": "ABDC 2025 A* — Marketing (11), Information Systems (11), Tourism & Hospitality (7)",
   "journals": [
     {
@@ -12,7 +12,7 @@
       "cfp_url": "https://www.emerald.com/insight/publication/issn/0309-0566",
       "status": "ok_open",
       "open_count": 3,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "Emerald 期刊页“View more calls for papers”列表页无法打开，可能存在未列出的其他征稿。"
     },
     {
@@ -24,7 +24,7 @@
       "cfp_url": "https://www.sciencedirect.com/journal/industrial-marketing-management/about/call-for-papers",
       "status": "ok_open",
       "open_count": 4,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": ""
     },
     {
@@ -36,7 +36,7 @@
       "cfp_url": "https://www.sciencedirect.com/journal/international-journal-of-research-in-marketing/about/call-for-papers",
       "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "官方征稿页仅列 The Transformative Role of Artificial Intelligence in Marketing Theory and Practice，已于 2026-11-30 截稿，未见延期。"
     },
     {
@@ -46,10 +46,10 @@
       "abdc_for": "3506",
       "publisher": "Wiley-Blackwell Publishing",
       "cfp_url": "https://onlinelibrary.wiley.com/journal/15327663",
-      "status": "blocked_manual",
+      "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
-      "note": "Wiley Online Library 期刊页与征稿页返回 403（Cloudflare 验证），未能核查，请人工确认。"
+      "checked_at": "2026-12-06",
+      "note": "Wiley 期刊页与 SCP 官网 JCP 页均未列特刊征稿。"
     },
     {
       "journal_id": "j_a3940899f10b92c9",
@@ -60,7 +60,7 @@
       "cfp_url": "https://academic.oup.com/jcr",
       "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "Oxford Academic 期刊主页未列特刊征稿；未找到独立征稿页面，JCR 以常规投稿为主。"
     },
     {
@@ -72,7 +72,7 @@
       "cfp_url": "https://www.ama.org",
       "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "AMA 征稿页所列 JM 特刊（Organic Marketing Theory 延至 2026-10-01、Multiple Stakeholders 延至 2026-07-01、Empirics First 2026-02-01）均已截止。"
     },
     {
@@ -84,7 +84,7 @@
       "cfp_url": "https://www.ama.org",
       "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "近期特刊 New Methods for the Future of Marketing 已于 2025-09-15 截稿，AMA 未见新的 JMR 特刊征稿。"
     },
     {
@@ -96,7 +96,7 @@
       "cfp_url": "https://www.sciencedirect.com/journal/journal-of-retailing",
       "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "ScienceDirect 征稿页跳转回期刊主页，未列开放征稿；主页特刊列表均为已出版专辑。"
     },
     {
@@ -106,10 +106,10 @@
       "abdc_for": "3506",
       "publisher": "Sage Publications",
       "cfp_url": "https://journals.sagepub.com/home/jsr",
-      "status": "blocked_manual",
+      "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
-      "note": "Sage 期刊页返回 403（Cloudflare 验证）；ServSIG 公告显示近期特刊 AI-Enabled Experience Innovation 已于 2026-09-30 截稿，其他征稿请人工确认。"
+      "checked_at": "2026-12-06",
+      "note": "Sage 期刊页仅列 AI-Enabled Experience Innovation 特刊，全文已于 2026-09-30 截止。"
     },
     {
       "journal_id": "j_3cae55fac0ad5279",
@@ -120,8 +120,8 @@
       "cfp_url": "https://link.springer.com/journal/11747/collections",
       "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
-      "note": "Springer 征稿列表筛选“Open”无开放征稿；近期特刊 AI-Driven Marketing 已于 2026-07-31 截稿。"
+      "checked_at": "2026-12-06",
+      "note": "Springer 专题列表所列 9 项均为 Closed，无开放征稿。"
     },
     {
       "journal_id": "j_70a597761d45aa66",
@@ -130,10 +130,10 @@
       "abdc_for": "3506",
       "publisher": "INFORMS",
       "cfp_url": "https://pubsonline.informs.org/page/mksc/calls-for-papers",
-      "status": "blocked_manual",
+      "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
-      "note": "INFORMS 征稿页返回 403（Cloudflare 验证），未能核查，请人工确认。"
+      "checked_at": "2026-12-06",
+      "note": "INFORMS 征稿页显示“Check back for updates”，未列开放征稿。"
     },
     {
       "journal_id": "j_55e97f569e8fdae4",
@@ -144,7 +144,7 @@
       "cfp_url": "https://www.sciencedirect.com/journal/decision-support-systems/about/call-for-papers",
       "status": "ok_open",
       "open_count": 2,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": ""
     },
     {
@@ -156,7 +156,7 @@
       "cfp_url": "https://www.tandfonline.com/journals/tjis20",
       "status": "ok_open",
       "open_count": 3,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "Native IS Theories 的扩展摘要（编辑流程第一步）已于 2026-06-29 截止，新作者投稿前请向客座编辑确认。"
     },
     {
@@ -168,7 +168,7 @@
       "cfp_url": "https://www.sciencedirect.com/journal/information-and-management/about/call-for-papers",
       "status": "ok_open",
       "open_count": 2,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "PACIS 2026 特刊面向会议论文扩展投稿，投稿资格请以官网说明为准。"
     },
     {
@@ -180,7 +180,7 @@
       "cfp_url": "https://www.sciencedirect.com/journal/information-and-organization/about/call-for-papers",
       "status": "ok_open",
       "open_count": 2,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": ""
     },
     {
@@ -189,11 +189,11 @@
       "domain": "is",
       "abdc_for": "4609",
       "publisher": "Wiley-Blackwell Publishing",
-      "cfp_url": "https://onlinelibrary.wiley.com/journal/13652575",
+      "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/call-for-papers",
       "status": "ok_open",
-      "open_count": 2,
-      "checked_at": "2026-12-05",
-      "note": "本次出版商页面被拦截（Wiley 返回 403，Cloudflare 验证），未能复核；以下特刊截止日期未到，保留 2026-11-27 核实的记录，投稿前请在官网确认。公开检索另见 AI and the Future of Work、AI Companions、Generative AI and the Environment 三项征稿，且 AI, Policy and Public Value 的截止日期另有 2027-06-15 的说法，均未能在官网核实。"
+      "open_count": 5,
+      "checked_at": "2026-12-06",
+      "note": ""
     },
     {
       "journal_id": "j_11c961fe83793fb4",
@@ -202,10 +202,10 @@
       "abdc_for": "4609",
       "publisher": "The Institute for Operations Research and the Management Sciences (INFORMS)",
       "cfp_url": "https://pubsonline.informs.org/page/isre/calls-for-papers",
-      "status": "blocked_manual",
+      "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
-      "note": "INFORMS 征稿页返回 403（Cloudflare 验证），未能核查；近期 Generative AI 特刊初稿已于 2026-09-07 截止。"
+      "checked_at": "2026-12-06",
+      "note": "INFORMS 征稿页仅列 Generative AI and New Methods of Inquiry 特刊，已于 2026-09-07 截止。"
     },
     {
       "journal_id": "j_431a710b240ce592",
@@ -216,7 +216,7 @@
       "cfp_url": "https://journals.sagepub.com/home/jin",
       "status": "ok_open",
       "open_count": 1,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "Sage 期刊主页返回 403，已通过 Sage 官方征稿 PDF 核实。"
     },
     {
@@ -228,7 +228,7 @@
       "cfp_url": "https://www.jmis-web.org/",
       "status": "ok_open",
       "open_count": 1,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "可选扩展摘要截止 2026-12-15，全文截止 2027-02-01；其余两项征稿已截止。"
     },
     {
@@ -240,7 +240,7 @@
       "cfp_url": "https://www.sciencedirect.com/journal/the-journal-of-strategic-information-systems/about/call-for-papers",
       "status": "ok_open",
       "open_count": 1,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": ""
     },
     {
@@ -252,7 +252,7 @@
       "cfp_url": "https://aisel.aisnet.org/jais/specialissues.html",
       "status": "ok_open",
       "open_count": 1,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "特刊须基于一手或二手数据，不接收纯理论或综述论文。"
     },
     {
@@ -261,11 +261,11 @@
       "domain": "is",
       "abdc_for": "4609",
       "publisher": "University of Minnesota Press",
-      "cfp_url": "https://misq.umn.edu",
+      "cfp_url": "https://misq.umn.edu/pages/special_issues",
       "status": "ok_open",
       "open_count": 1,
-      "checked_at": "2026-12-05",
-      "note": "本次出版商页面被拦截（misq.umn.edu 返回 403），未能复核；以下特刊截止日期未到，保留 2026-11-27 核实的记录，投稿前请在官网确认。公开检索显示扩展摘要（必需）截止 2027-02-01、全文截止 2027-07-01，未能在官网核实。"
+      "checked_at": "2026-12-06",
+      "note": "Indigenous Theory Development 须先于 2027-02-01 提交扩展摘要（必需），全文截止 2027-07-01；Ethics, Regulation, and Policy 特刊已于 2026-11-13 截止。"
     },
     {
       "journal_id": "j_a7fc646094a7fe26",
@@ -276,7 +276,7 @@
       "cfp_url": "https://www.sciencedirect.com/journal/annals-of-tourism-research/about/call-for-papers",
       "status": "ok_open",
       "open_count": 2,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "出版商将这两项列为 Curated Collection（专题合集）。"
     },
     {
@@ -288,8 +288,8 @@
       "cfp_url": "https://www.sciencedirect.com/journal/international-journal-of-hospitality-management/about/call-for-papers",
       "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
-      "note": "官方征稿页仅列 Space Hospitality 特刊，已于 2026-11-30 截稿，未见延期。"
+      "checked_at": "2026-12-06",
+      "note": "官方征稿页仅列 Space Hospitality 特刊，已于 2026-11-30 截稿。"
     },
     {
       "journal_id": "j_be3d248e6d1b429a",
@@ -300,7 +300,7 @@
       "cfp_url": "https://link.springer.com/journal/44579/collections",
       "status": "ok_open",
       "open_count": 1,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "本刊已转至 Springer Nature 出版；该特刊截止日期由 ScienceDirect 原列 2026-10-31 延至 2027-01-15。"
     },
     {
@@ -312,7 +312,7 @@
       "cfp_url": "https://www.tandfonline.com/journals/rsus20",
       "status": "ok_open",
       "open_count": 1,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "扩展摘要已于 2026-11-01 截止，全文截止 2027-05-31；T&F 期刊特刊总列表页返回 403，可能存在未列出的其他征稿。"
     },
     {
@@ -322,10 +322,10 @@
       "abdc_for": "3508",
       "publisher": "Sage Publications",
       "cfp_url": "https://journals.sagepub.com/home/jtr",
-      "status": "blocked_manual",
+      "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
-      "note": "Sage 期刊页与征稿页返回 403（Cloudflare 验证）；TTRA 页面未列 JTR 特刊，请人工确认。"
+      "checked_at": "2026-12-06",
+      "note": "Sage 期刊主页未列特刊征稿；TTRA 页面亦未列 JTR 特刊。"
     },
     {
       "journal_id": "j_c06e4da43912ab0c",
@@ -336,7 +336,7 @@
       "cfp_url": "https://www.sciencedirect.com/journal/tourism-management/about/call-for-papers",
       "status": "ok_open",
       "open_count": 1,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": ""
     },
     {
@@ -348,7 +348,7 @@
       "cfp_url": "https://www.sciencedirect.com/journal/tourism-management-perspectives/about/call-for-papers",
       "status": "ok_none",
       "open_count": 0,
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-06",
       "note": "官方征稿页仅列 Tourism 10-10 特刊，已于 2026-07-31 截稿。"
     }
   ],
@@ -367,8 +367,8 @@
         "Hemang Subramanian",
         "Manjul Gupta"
       ],
-      "cfp_url": "https://www.sciencedirect.com/journal/information-and-management/about/call-for-papers",
-      "checked_at": "2026-12-05"
+      "cfp_url": "https://www.sciencedirect.com/special-issue/334680/emerging-methods-in-information-systems",
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_62aa63e250a9",
@@ -388,7 +388,7 @@
         "Reza M. Baygi"
       ],
       "cfp_url": "https://callforpapers.taylorandfrancis.com/special_issues/theorizing-the-data-ai-nexus/",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_25591e342d7a",
@@ -409,7 +409,7 @@
         "Kate Inyoung Yoo"
       ],
       "cfp_url": "https://link.springer.com/collections/fdhdaaeeec",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_e44e7fd4954b",
@@ -426,8 +426,27 @@
         "Chih-Hung Peng",
         "Choon Ling Sia"
       ],
-      "cfp_url": "https://www.sciencedirect.com/journal/decision-support-systems/about/call-for-papers",
-      "checked_at": "2026-12-05"
+      "cfp_url": "https://www.sciencedirect.com/special-issue/334253/extended-reality-xr-for-enhanced-decision-making-and-organizational-transformation",
+      "checked_at": "2026-12-06"
+    },
+    {
+      "id": "si_e8dfc4d3ab50",
+      "journal_id": "j_83ffa1be45f7571a",
+      "journal_title": "Information Systems Journal",
+      "domain": "is",
+      "title": "AI and the Future of Work",
+      "summary_zh": "从社会技术视角审视人工智能对工作的影响，超越技术决定论，探讨生产率、劳动者能动性、工作意义与组织变革。",
+      "deadline_date": "2027-01-31",
+      "deadline_raw": "Submission Deadline: Sunday, 31 January 2027",
+      "deadline_type": "fixed",
+      "guest_editors": [
+        "Robert Davison",
+        "Philip Wu",
+        "Ajay Kumar",
+        "Efpraxia Zamani"
+      ],
+      "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/homepage/call-for-papers/si-2026-000678",
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_fdd0daeff77b",
@@ -445,8 +464,8 @@
         "Harro van Lente",
         "Marian Gatzweiler"
       ],
-      "cfp_url": "https://www.sciencedirect.com/journal/information-and-organization/about/call-for-papers",
-      "checked_at": "2026-12-05"
+      "cfp_url": "https://www.sciencedirect.com/special-issue/331903/hype-studies-a-research-agenda-for-organizing-in-digital-futures",
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_748b71fb7c81",
@@ -465,7 +484,7 @@
         "Alexandra Waluszewski"
       ],
       "cfp_url": "https://www.sciencedirect.com/journal/industrial-marketing-management/about/call-for-papers",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_5358b8a007c6",
@@ -484,26 +503,7 @@
         "Alexander Benlian"
       ],
       "cfp_url": "https://www.jmis-web.org/cfps/JMIS_CfP_Agentic_Organizations.pdf",
-      "checked_at": "2026-12-05"
-    },
-    {
-      "id": "si_d1ddb313b384",
-      "journal_id": "j_39501ca48e15fe7e",
-      "journal_title": "MIS Quarterly",
-      "domain": "is",
-      "title": "Indigenous Theory Development",
-      "summary_zh": "聚焦植根于本土与欠研究情境的原生理论建构，将本土情境视为新构念与理论创新的核心源泉而非单纯的实证应用场景。",
-      "deadline_date": "2027-02-01",
-      "deadline_raw": "Required extended abstract: February 1, 2027; Full paper: July 1, 2027",
-      "deadline_type": "abstract_first",
-      "guest_editors": [
-        "Carol Hsu",
-        "Zhijie Lin",
-        "Tuure Tuunanen",
-        "Viswanath Venkatesh"
-      ],
-      "cfp_url": "https://misq.umn.edu",
-      "checked_at": "2026-11-27"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_2ac54f3ceab5",
@@ -522,7 +522,7 @@
         "Sean Hansen"
       ],
       "cfp_url": "https://journals.sagepub.com/pb-assets/cmscontent/JIN/JIT%20Special%20Issue%20Policy-Making%20Emerging%20Technologies%20FINAL%20DS-1777980601677.pdf",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_3828336d151f",
@@ -542,7 +542,7 @@
         "Junbin Gao"
       ],
       "cfp_url": "https://www.emerald.com/ejm/calls-for-submissions/2022/Marketing-and-Algorithmic-Integration-for-Economic",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_3e3796389cbc",
@@ -560,7 +560,7 @@
         "Dariusz Siemieniako"
       ],
       "cfp_url": "https://www.sciencedirect.com/journal/industrial-marketing-management/about/call-for-papers",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_3b45f3a23c79",
@@ -580,7 +580,7 @@
         "Lauri Wessel"
       ],
       "cfp_url": "https://www.sciencedirect.com/special-issue/337430/societal-transformation-through-digital-infrastructures-in-times-of-change",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_dd8d91129266",
@@ -597,7 +597,7 @@
         "Katarzyna Czernek-Marszałek"
       ],
       "cfp_url": "https://www.sciencedirect.com/special-issue/333091/curated-collection-on-methods-in-tourism-research-advances-best-practices",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_b1e80614f0d5",
@@ -617,7 +617,7 @@
         "Mahya Ostovar"
       ],
       "cfp_url": "https://callforpapers.taylorandfrancis.com/special_issues/ejis-digital-visibility/",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_1235382e36b9",
@@ -635,7 +635,25 @@
         "Che-Hun Liao"
       ],
       "cfp_url": "https://www.emerald.com/ejm/calls-for-submissions/1924/Creating-Measuring-and-Managing-Impact-in-Complex",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
+    },
+    {
+      "id": "si_bdeb9d8218f4",
+      "journal_id": "j_83ffa1be45f7571a",
+      "journal_title": "Information Systems Journal",
+      "domain": "is",
+      "title": "AI Companions",
+      "summary_zh": "研究模拟类人关系的生成式对话机器人、虚拟化身等AI伴侣的设计、使用、情感与伦理影响。",
+      "deadline_date": "2027-03-31",
+      "deadline_raw": "Submission Deadline: Wednesday, 31 March 2027 (hard deadline; optional extended abstract invited)",
+      "deadline_type": "fixed",
+      "guest_editors": [
+        "Raffaele Ciriello",
+        "Martin Adam",
+        "Zhongyun (Phil) Zhou"
+      ],
+      "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/homepage/call-for-papers/si-2026-000664",
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_b00e88957392",
@@ -645,7 +663,7 @@
       "title": "Digital Sovereignty",
       "summary_zh": "征集将数字主权视为社会技术实践的实证与理论研究，探讨数字主权与数据主权在架构、治理、公共部门及跨界权衡中的张力与实现机制。",
       "deadline_date": "2027-03-31",
-      "deadline_raw": "March 31, 2027",
+      "deadline_raw": "Deadline for Submissions: 31 March 2027",
       "deadline_type": "fixed",
       "guest_editors": [
         "Petter Nielsen",
@@ -655,8 +673,8 @@
         "Mary Tate",
         "Daniel J. Veit"
       ],
-      "cfp_url": "https://onlinelibrary.wiley.com/journal/13652575",
-      "checked_at": "2026-11-27"
+      "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/homepage/call-for-papers/si-2026-000456",
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_cbb36045ac59",
@@ -675,7 +693,7 @@
         "Dennis Herhausen"
       ],
       "cfp_url": "https://www.sciencedirect.com/journal/industrial-marketing-management/about/call-for-papers",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_589af816b8d8",
@@ -696,7 +714,7 @@
         "Carolina Werle"
       ],
       "cfp_url": "https://www.emerald.com/ejm/calls-for-submissions/2135/Healthy-Food-and-Sustainable-Consumption-What-Do",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_c21fb44781a5",
@@ -715,7 +733,7 @@
         "Raffaele Filieri"
       ],
       "cfp_url": "https://callforpapers.taylorandfrancis.com/special_issues/sustainable-luxury-tourism-opportunities-tensions/",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_364f24651bba",
@@ -731,8 +749,8 @@
         "Chih-Ping Wei",
         "Juliana Sutanto"
       ],
-      "cfp_url": "https://www.sciencedirect.com/journal/information-and-management/about/call-for-papers",
-      "checked_at": "2026-12-05"
+      "cfp_url": "https://www.sciencedirect.com/special-issue/334077/special-issue-for-the-pacific-asia-conference-on-information-systems-pacis-2026",
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_002f1fc7b00c",
@@ -741,8 +759,8 @@
       "domain": "is",
       "title": "AI, Policy and Public Value: Theorising the Reciprocal Relationship between AI and Policy and Its Implications for Public Value",
       "summary_zh": "从社会技术视角理论化人工智能与公共政策之间的双向互动关系，分析监管政策如何塑造AI治理与应用，以及AI如何反过来影响政策制定与公共价值创造。",
-      "deadline_date": "2027-06-30",
-      "deadline_raw": "Full paper: June 30, 2027 (Optional extended abstract: December 31, 2026)",
+      "deadline_date": "2027-06-15",
+      "deadline_raw": "Submission deadline: 15 June 2027",
       "deadline_type": "fixed",
       "guest_editors": [
         "Nisreen Ameen",
@@ -751,7 +769,47 @@
         "James S. Denford"
       ],
       "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/call-for-papers/si-2026-001168",
-      "checked_at": "2026-11-27"
+      "checked_at": "2026-12-06"
+    },
+    {
+      "id": "si_8c0f09d4d725",
+      "journal_id": "j_83ffa1be45f7571a",
+      "journal_title": "Information Systems Journal",
+      "domain": "is",
+      "title": "Generative AI and the Environment: How Can IS Scholars Contribute to Addressing the Problem and Identifying Solutions",
+      "summary_zh": "探讨生成式AI的环境代价（数据中心能耗、自然资源消耗等）及信息系统研究可提供的解决方案，关注伦理与全球南方视角。",
+      "deadline_date": "2027-06-30",
+      "deadline_raw": "Submission deadline for Extended abstracts: 31 December 2026; Submission deadline (full papers): 30 June 2027",
+      "deadline_type": "abstract_first",
+      "guest_editors": [
+        "Marco Marabelli",
+        "Robert Davison",
+        "Federico Iannacci",
+        "Shahla Ghobadi",
+        "Zhongyun Zhou",
+        "Vanessa Cooper"
+      ],
+      "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/call-for-papers/si-2026-000747",
+      "checked_at": "2026-12-06"
+    },
+    {
+      "id": "si_d1ddb313b384",
+      "journal_id": "j_39501ca48e15fe7e",
+      "journal_title": "MIS Quarterly",
+      "domain": "is",
+      "title": "Indigenous Theory Development",
+      "summary_zh": "聚焦植根于本土与欠研究情境的原生理论建构，将本土情境视为新构念与理论创新的核心源泉而非单纯的实证应用场景。",
+      "deadline_date": "2027-07-01",
+      "deadline_raw": "Extended abstract deadline (required): February 1, 2027; First submission deadline: July 1, 2027",
+      "deadline_type": "abstract_first",
+      "guest_editors": [
+        "Carol Hsu",
+        "Zhijie Lin",
+        "Tuure Tuunanen",
+        "Viswanath Venkatesh"
+      ],
+      "cfp_url": "https://misq.umn.edu/pages/call_for_papers_indigenous_theory_development",
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_03fcb4d7cae2",
@@ -767,8 +825,8 @@
         "Nika Balomenou",
         "Peter Burns"
       ],
-      "cfp_url": "https://www.sciencedirect.com/journal/tourism-management/about/call-for-papers",
-      "checked_at": "2026-12-05"
+      "cfp_url": "https://www.sciencedirect.com/special-issue/337305/visualising-tourism-imagery-attention-and-destination-governance-from-imagery-to-impact-how-visual-media-shape-tourism-behaviour-space-and-governance",
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_f9f3ba332d2c",
@@ -787,7 +845,7 @@
         "Mehmet Chakkol"
       ],
       "cfp_url": "https://www.sciencedirect.com/journal/industrial-marketing-management/about/call-for-papers",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_a89fea85b630",
@@ -807,7 +865,7 @@
         "Marco Marabelli"
       ],
       "cfp_url": "https://www.sciencedirect.com/special-issue/337047/digital-strategizing-emerging-forms-and-underexplored-contexts",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_531782170f77",
@@ -823,7 +881,7 @@
         "Lisa C. Wan"
       ],
       "cfp_url": "https://www.sciencedirect.com/special-issue/337554/curated-collection-on-ai-for-good-ethics-inclusivity-and-sustainability-in-tourism",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_5783b69e6706",
@@ -840,8 +898,8 @@
         "Tingru Cui",
         "Kun Chen"
       ],
-      "cfp_url": "https://www.sciencedirect.com/journal/decision-support-systems/about/call-for-papers",
-      "checked_at": "2026-12-05"
+      "cfp_url": "https://www.sciencedirect.com/special-issue/338112/accountability-in-ai-enabled-decision-support-delegation-oversight-and-decision-quality",
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_21705ac26b2e",
@@ -862,7 +920,7 @@
         "Monideepa Tarafdar"
       ],
       "cfp_url": "https://aisel.aisnet.org/jais/JAIS-SI_proposal_DP_and_Adolesecents.pdf",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     },
     {
       "id": "si_9607ec42fc58",
@@ -883,7 +941,7 @@
         "Angsana Techatassanasoontorn"
       ],
       "cfp_url": "https://callforpapers.taylorandfrancis.com/special_issues/ejis-native-is-theories/",
-      "checked_at": "2026-12-05"
+      "checked_at": "2026-12-06"
     }
   ]
 }
