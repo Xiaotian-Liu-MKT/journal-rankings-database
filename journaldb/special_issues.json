@@ -13,7 +13,7 @@
       "status": "ok_open",
       "open_count": 3,
       "checked_at": "2026-12-30",
-      "note": "Emerald 期刊主页列出这 3 项特刊，其中 Healthy Food 特刊的独立征稿页被 Cloudflare 安全验证拦截，其截止日期为 2026-12-14 核对结果；完整征稿列表未能打开，可能存在未列出的其他征稿。"
+      "note": ""
     },
     {
       "journal_id": "j_bc716af90a792c73",
@@ -46,10 +46,10 @@
       "abdc_for": "3506",
       "publisher": "Wiley-Blackwell Publishing",
       "cfp_url": "https://onlinelibrary.wiley.com/journal/15327663",
-      "status": "blocked_manual",
+      "status": "ok_none",
       "open_count": 0,
       "checked_at": "2026-12-30",
-      "note": "Wiley 期刊页被 Cloudflare 安全验证拦截，无法核对当前征稿，需人工查看；2026-12-14 核对时 Wiley 期刊页与 SCP 官网均未列特刊征稿。"
+      "note": "Wiley 期刊页未列特刊征稿；期刊公告暂停处理投稿至 2027-02-01。"
     },
     {
       "journal_id": "j_a3940899f10b92c9",
@@ -109,7 +109,7 @@
       "status": "ok_none",
       "open_count": 0,
       "checked_at": "2026-12-30",
-      "note": "期刊官网 jsr.news 征稿栏无开放征稿，最近一项 AI-Enabled Experience Innovation 已于 2026-09-30 截止；Sage 期刊页被 Cloudflare 安全验证拦截，未能交叉核对。"
+      "note": "Sage 期刊页与期刊官网 jsr.news 仅列 AI-Enabled Experience Innovation 特刊，全文已于 2026-09-30 截止。"
     },
     {
       "journal_id": "j_3cae55fac0ad5279",
@@ -118,10 +118,10 @@
       "abdc_for": "3506",
       "publisher": "Springer International Publishing",
       "cfp_url": "https://link.springer.com/journal/11747/collections",
-      "status": "blocked_manual",
+      "status": "ok_none",
       "open_count": 0,
       "checked_at": "2026-12-30",
-      "note": "Springer Nature 网站服务不可用，无法核对当前征稿，需人工查看；2026-12-20 核对时专题列表所列 9 项均为 Closed。"
+      "note": "Springer 专题列表所列 9 项均为 Closed，无开放征稿。"
     },
     {
       "journal_id": "j_70a597761d45aa66",
@@ -130,10 +130,10 @@
       "abdc_for": "3506",
       "publisher": "INFORMS",
       "cfp_url": "https://pubsonline.informs.org/page/mksc/calls-for-papers",
-      "status": "blocked_manual",
+      "status": "ok_none",
       "open_count": 0,
       "checked_at": "2026-12-30",
-      "note": "INFORMS 征稿页被 Cloudflare 安全验证拦截，无法核对当前征稿，需人工查看。"
+      "note": "INFORMS 征稿页未列任何征稿（页面仅提示 Check back for updates）。"
     },
     {
       "journal_id": "j_55e97f569e8fdae4",
@@ -157,7 +157,7 @@
       "status": "ok_open",
       "open_count": 3,
       "checked_at": "2026-12-30",
-      "note": "Native IS Theories 的扩展摘要（编辑流程第一步）已于 2026-06-29 截止，新作者投稿前请向客座编辑确认；T&F 期刊页被 Cloudflare 安全验证拦截，三项特刊的独立征稿页已逐一核对，可能存在未列出的其他征稿。"
+      "note": "Native IS Theories 的扩展摘要（编辑流程第一步）已于 2026-06-29 截止，新作者投稿前请向客座编辑确认。"
     },
     {
       "journal_id": "j_181ba545cb1f4e74",
@@ -193,7 +193,7 @@
       "status": "ok_open",
       "open_count": 5,
       "checked_at": "2026-12-30",
-      "note": "Wiley 征稿页被 Cloudflare 安全验证拦截，所列 5 项特刊为 2026-12-14 核对结果，2026-12-30 未能复核；Generative AI and the Environment 的扩展摘要截止 2026-12-31。"
+      "note": "Generative AI and the Environment 的扩展摘要截止 2026-12-31。"
     },
     {
       "journal_id": "j_11c961fe83793fb4",
@@ -202,10 +202,10 @@
       "abdc_for": "4609",
       "publisher": "The Institute for Operations Research and the Management Sciences (INFORMS)",
       "cfp_url": "https://pubsonline.informs.org/page/isre/calls-for-papers",
-      "status": "blocked_manual",
+      "status": "ok_none",
       "open_count": 0,
       "checked_at": "2026-12-30",
-      "note": "INFORMS 征稿页无法打开（HTTP 403），无法核对当前征稿，需人工查看。"
+      "note": "INFORMS 征稿页仅列 Generative AI and New Methods of Inquiry in Information Systems Research，已于 2026-09-07 截稿。"
     },
     {
       "journal_id": "j_431a710b240ce592",
@@ -213,11 +213,11 @@
       "domain": "is",
       "abdc_for": "4609",
       "publisher": "Sage Publications",
-      "cfp_url": "https://journals.sagepub.com/home/jin",
+      "cfp_url": "https://journals.sagepub.com/page/jin/call-for-papers",
       "status": "ok_open",
       "open_count": 1,
       "checked_at": "2026-12-30",
-      "note": "Sage 期刊页与征稿 PDF 无法打开，所列特刊为 2026-12-14 核对结果，2026-12-30 未能复核。"
+      "note": ""
     },
     {
       "journal_id": "j_ae248d9a74fac6fa",
@@ -265,7 +265,7 @@
       "status": "ok_open",
       "open_count": 1,
       "checked_at": "2026-12-30",
-      "note": "Indigenous Theory Development 须先于 2027-02-01 提交扩展摘要（必需），全文截止 2027-07-01；MISQ 特刊页被 Cloudflare 安全验证拦截，该特刊为 2026-12-14 核对结果，2026-12-30 未能复核。"
+      "note": "Indigenous Theory Development 须先于 2027-02-01 提交扩展摘要（必需），全文截止 2027-07-01。"
     },
     {
       "journal_id": "j_a7fc646094a7fe26",
@@ -299,9 +299,9 @@
       "publisher": "Elsevier",
       "cfp_url": "https://link.springer.com/journal/44579/collections",
       "status": "ok_open",
-      "open_count": 1,
+      "open_count": 2,
       "checked_at": "2026-12-30",
-      "note": "本刊已转至 Springer Nature 出版；Springer Nature 网站服务不可用，该特刊（截止 2027-01-15）为 2026-12-20 核对结果，2026-12-30 未能复核。"
+      "note": "本刊由 Springer Nature 出版；Tourism System Resilience 特刊 2027-07-01 才开放投稿。"
     },
     {
       "journal_id": "j_9831675f57e8d09b",
@@ -313,7 +313,7 @@
       "status": "ok_open",
       "open_count": 1,
       "checked_at": "2026-12-30",
-      "note": "扩展摘要已于 2026-11-01 截止，全文截止 2027-05-31；T&F 期刊页被 Cloudflare 安全验证拦截，可能存在未列出的其他征稿。"
+      "note": "扩展摘要已于 2026-11-01 截止，全文截止 2027-05-31。"
     },
     {
       "journal_id": "j_187173c873b57ab7",
@@ -322,10 +322,10 @@
       "abdc_for": "3508",
       "publisher": "Sage Publications",
       "cfp_url": "https://journals.sagepub.com/home/jtr",
-      "status": "blocked_manual",
+      "status": "ok_none",
       "open_count": 0,
       "checked_at": "2026-12-30",
-      "note": "Sage 期刊主页被 Cloudflare 安全验证拦截，无法核对当前征稿，需人工查看；2026-12-14 核对时未列特刊征稿。"
+      "note": "Sage 期刊主页未列特刊征稿。"
     },
     {
       "journal_id": "j_c06e4da43912ab0c",
@@ -392,7 +392,7 @@
         "Kate Inyoung Yoo"
       ],
       "cfp_url": "https://link.springer.com/collections/fdhdaaeeec",
-      "checked_at": "2026-12-20"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "si_e44e7fd4954b",
@@ -429,7 +429,7 @@
         "Efpraxia Zamani"
       ],
       "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/homepage/call-for-papers/si-2026-000678",
-      "checked_at": "2026-12-14"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "si_fdd0daeff77b",
@@ -505,7 +505,7 @@
         "Sean Hansen"
       ],
       "cfp_url": "https://journals.sagepub.com/pb-assets/cmscontent/JIN/JIT%20Special%20Issue%20Policy-Making%20Emerging%20Technologies%20FINAL%20DS-1777980601677.pdf",
-      "checked_at": "2026-12-14"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "si_3828336d151f",
@@ -636,7 +636,7 @@
         "Zhongyun (Phil) Zhou"
       ],
       "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/homepage/call-for-papers/si-2026-000664",
-      "checked_at": "2026-12-14"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "si_b00e88957392",
@@ -657,7 +657,7 @@
         "Daniel J. Veit"
       ],
       "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/homepage/call-for-papers/si-2026-000456",
-      "checked_at": "2026-12-14"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "si_cbb36045ac59",
@@ -714,7 +714,7 @@
         "Carolina Werle"
       ],
       "cfp_url": "https://www.emerald.com/ejm/calls-for-submissions/2135/Healthy-Food-and-Sustainable-Consumption-What-Do",
-      "checked_at": "2026-12-14"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "si_c21fb44781a5",
@@ -769,7 +769,7 @@
         "James S. Denford"
       ],
       "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/call-for-papers/si-2026-001168",
-      "checked_at": "2026-12-14"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "si_8c0f09d4d725",
@@ -790,7 +790,7 @@
         "Vanessa Cooper"
       ],
       "cfp_url": "https://onlinelibrary.wiley.com/page/journal/13652575/call-for-papers/si-2026-000747",
-      "checked_at": "2026-12-14"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "si_d1ddb313b384",
@@ -809,7 +809,7 @@
         "Viswanath Venkatesh"
       ],
       "cfp_url": "https://misq.umn.edu/pages/call_for_papers_indigenous_theory_development",
-      "checked_at": "2026-12-14"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "si_03fcb4d7cae2",
@@ -899,6 +899,24 @@
         "Kun Chen"
       ],
       "cfp_url": "https://www.sciencedirect.com/special-issue/338112/accountability-in-ai-enabled-decision-support-delegation-oversight-and-decision-quality",
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "si_2c3756a07c88",
+      "journal_id": "j_be3d248e6d1b429a",
+      "journal_title": "Journal of Hospitality and Tourism Management",
+      "domain": "tourism",
+      "title": "Tourism System Resilience under Systemic Disruption: Interdependencies, Dynamics and Transformation",
+      "summary_zh": "从系统视角研究气候、地缘政治、公共卫生等复合冲击下旅游系统的韧性，关注各主体间的相互依赖、韧性与脆弱性的动态演化，以及适应、恢复与转型的分化路径。",
+      "deadline_date": "2027-10-31",
+      "deadline_raw": "Submissions open on 01 July 2027; Submission deadline: 31 October 2027",
+      "deadline_type": "fixed",
+      "guest_editors": [
+        "Yawei Jiang",
+        "Brent W. Ritchie",
+        "Girish Prayag"
+      ],
+      "cfp_url": "https://link.springer.com/collections/ihachgadfb",
       "checked_at": "2026-12-30"
     },
     {
